@@ -1,0 +1,85 @@
+<div class="card">
+    <div class="card-header bg-info">
+        <h2>Dynamic Paragraph Styling with ngModel & Property Binding</h2>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h4 style="color: rgb(68, 68, 249);">Style Controls</h4>
+                <div class="form-group">
+                    <label for="para">Paragraph Text:</label>
+                    <textarea [(ngModel)]="username" #onText class="form-control" type="text"
+                        placeholder="Enter Text ....." id="para">
+
+                    </textarea>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="border">Border Style:</label>
+                            <select [(ngModel)]='borderStyle' class="form-select" id="border">
+                                <option value="">Select style</option>
+                                <option value="solid">Solid</option>
+                                <option value="dashed">Dashed</option>
+                                <option value="double">Double</option>
+                                <option value="dotted">Dotted</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="color">Border Color : {{borderColor}}</label>
+                            <input [(ngModel)] = "borderColor" type="color" class="form-control" id="color">
+                        </div>
+                        <div class="form-group">
+                            <label for="fontSize">Font Size : {{fontSize}} px</label>
+                            <input [(ngModel)]="fontSize" min="10" max="50" type="range" class="form-control-range"
+                                id="fontSize">
+                        </div>
+                        <div class="form-group">
+                            <label for="textColor">Text Color : {{textColor}}</label>
+                            <input [(ngModel)]="textColor" type="color" class="form-control" id="textColor">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label for="borderWidth">Border Width : {{borderWidth}} px</label>
+                            <input [(ngModel)]="borderWidth" min="1" max="10" type="range" class="form-control-range"
+                                id="borderWidth">
+                        </div>
+                        <div class="form-group">
+                            <label for="borderRadius">Border Radius : {{borderRadius}} px</label>
+                            <input [(ngModel)]="borderRadius" min="0" max="50" type="range" class="form-control-range"
+                                id="borderRadius">
+                        </div>
+                        <div class="form-group">
+                            <label for="padding">Padding : {{padding}} px</label>
+                            <input [(ngModel)]="padding" min="0" max="50" type="range" class="form-control-range"
+                                id="padding">
+                        </div>
+                        <div class="form-group">
+                            <label for="bgColor">Background Color : {{bgColor}}</label>
+                            <input [(ngModel)] = "bgColor" type="color" class="form-control" id="bgColor">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h4 style="color: rgb(119, 196, 3);">Live Preview</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Styled Paragraph:</h5>
+                        <p [ngStyle]="{
+                    'border': borderWidth + 'px ' + borderStyle + ' ' + borderColor,
+                     'color': textColor,
+                     'font-size': fontSize + 'px',
+                     'border-radius': borderRadius + 'px',
+                     'padding': padding + 'px',
+                     'background-color' : bgColor
+                    }" class="styledPara">{{username}}</p>
+                    </div>
+                </div>
+                <!-- <h5 style="color: rgb(225, 214, 0);" class="pt-2">🌟 Shadow Effect</h5> -->
+            </div>
+        </div>
+    </div>
+</div>
